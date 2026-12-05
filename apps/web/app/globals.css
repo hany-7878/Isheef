@@ -1,0 +1,58 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+@import "tailwindcss";
+
+:root {
+  --background: #fff8fb;
+  --surface: #fff9fc;
+  --surface-soft: #ffeef6;
+
+  --primary: #9d174d;
+  --primary-hover: #703255;
+  --highlight: #e11d74;
+
+  --plum: #2c1322;
+  --text: #573647;
+  --text-muted: #6e475b;
+
+  --emergency: #be123c;
+
+  --border: #f5cde0;
+  --badge: #fce7f3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--plum);
+  font-family: "Plus Jakarta Sans", "Noto Sans Ethiopic", sans-serif;
+}
+
+button,
+a,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+a {
+  text-decoration: none;
+}
+
+::selection {
+  background: #fbcfe8;
+  color: #2c1322;
+}
