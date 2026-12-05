@@ -1,6 +1,6 @@
 
 import Link from "next/link";
-import { AlertCircle, ShieldAlert } from "lucide-react";
+import { AlertCircle, ShieldAlert, Phone } from "lucide-react";
 
 export default function EmergencyBar() {
   return (
@@ -20,20 +20,23 @@ export default function EmergencyBar() {
         </div>
 
         <div className="flex flex-wrap gap-2">
+          <a
+            href="tel:6388"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-bold text-[#9f1239] transition hover:bg-[#fce7f3]"
+          >
+            <Phone size={17} />
+           6388
+          </a>
+
           <Link
             href="/emergency"
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-bold text-[#9f1239] transition hover:bg-[#fce7f3]"
+            className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/60 px-4 py-2 text-sm font-bold text-white transition hover:bg-white/10"
           >
             <AlertCircle size={17} />
             SOS / Get Help
           </Link>
 
-          <Link
-            href="/emergency#guidance"
-            className="rounded-lg border border-white/60 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10"
-          >
-            Safety Guidance
-          </Link>
+         
         </div>
       </div>
     </div>

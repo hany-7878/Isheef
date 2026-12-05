@@ -1,140 +1,147 @@
-
 "use client";
 
-import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ShieldCheck,
   HeartHandshake,
   BookOpen,
-  Menu,
-  X,
   ArrowRight,
   LockKeyhole,
-  Languages,
-  FileText,
-  Users,
   Sparkles,
+  Smartphone,
 } from "lucide-react";
 
-type Language = "en" | "om" | "am";
+import { useLanguage } from "@/i18n/LanguageProvider";
+import type { Language } from "@/i18n";
 
-const translations = {
+import Header from "@/components/layout/Header";
+import QuickExit from "@/components/QuickExit";
+import FAQSection from "@/features/faq/components/FAQSection";
+
+const translations: Record<Language, Record<string, string>> = {
   en: {
-    tagline: "SAFETY • SUPPORT • AWARENESS",
-    home: "Home",
-    learn: "Learn",
-    reportNav: "Report",
-    support: "Find Support",
-    about: "About Us",
-    heading: "You deserve to feel safe, heard and supported.",
+    quickExit: "Quick exit",
+    heroBadge: "You deserve to feel safe",
+    heading: "Support, safety and hope when you need it",
     description:
-      "Sometimes harmful experiences are difficult to recognize. ISHEEF helps you understand your rights, identify warning signs, safely access support, and make informed choices.",
-    report: "Report an Incident",
-    help: "I Need Help",
+      "ISHEEF provides private access to information, reporting tools and trusted support services.",
+    report: "Report an incident",
+    help: "Find support",
+    platformHint: "A confidential place to take your next step",
     privacy: "Your privacy matters",
     privacyText:
-      "Explore information and support options without creating an account. You are in control of what you choose to share.",
-    platform: "A space built around your safety",
-    platformText:
-      "Whether you want to learn, report an experience, or find someone to talk to, ISHEEF gives you a starting point.",
-    reportTitle: "Safe Reporting",
+      "Use a private device or browser where possible. Clearing your browser history can help protect your privacy.",
+    ussdBannerTitle: "No smartphone? Try USSD access",
+    ussdBannerText: "See how support works on any basic phone.",
+    featureLabel: "How we can help",
+    featureHeading: "Practical support in one place",
+    featureDescription:
+      "Explore resources, report concerns safely and connect with support available near you.",
+    reportTitle: "Report safely",
     reportText:
-      "Access a guided reporting process designed with privacy and survivor choice in mind.",
-    learnTitle: "Awareness & Education",
+      "Choose a secure reporting option and save evidence while staying in control.",
+    learnTitle: "Learn and prepare",
     learnText:
-      "Understand different forms of abuse, recognize warning signs, and learn about your rights.",
-    supportTitle: "Access Support",
+      "Find clear information about rights, safety planning and available services.",
+    supportTitle: "Get support",
     supportText:
-      "Explore support options and discover where to seek help when you need it.",
+      "Discover trusted organisations and people who can listen and help.",
     explore: "Explore",
-    footer: "You are not alone. Your safety matters.",
+    getStarted: "Take the next step",
+    closingTitle: "You do not have to face this alone",
+    closingText:
+      "Start with the information you need and choose support at your own pace.",
+    closingButton: "Explore resources",
+    footer: "Support for a safer future",
     footerText:
-      "Building awareness, encouraging safe reporting, and connecting people to support.",
-    getStarted: "Explore ISHEEF",
+      "ISHEEF offers general information and is not a replacement for emergency or professional services.",
+    copyright: "All rights reserved.",
   },
+
   om: {
-    tagline: "NAGEENYA • DEEGGARSA • HUBANNOO",
-    home: "Mana",
-    learn: "Baradhu",
-    reportNav: "Gabaasi",
-    support: "Deeggarsa Barbaadi",
-    about: "Waa'ee Keenya",
-    heading:
-      "Nageenya, dhaggeeffatamuu fi deeggarsa argachuun mirga keeti.",
+    quickExit: "Ba'iinsa saffisaa",
+    heroBadge: "Nageenya siifitti dhaga'amu qabda",
+    heading: "Yeroo barbaaddu deeggarsa, nageenya fi abdii",
     description:
-      "Yeroo tokko tokko miidhaan namarra ga'u adda baafachuun ulfaachuu danda'a. ISHEEF mirga kee hubachuu, mallattoolee miidhaa adda baasuu fi deeggarsa nageenya qabu argachuuf si gargaara.",
-    report: "Miidhaa Gabaasi",
-    help: "Gargaarsa Nan Barbaada",
+      "ISHEEF odeeffannoo dhuunfaa, meeshaalee himannaa fi tajaajila deeggersaa amanamaa argachuuf karaa siif bana.",
+    report: "Ta'ii himadhu",
+    help: "Deeggarsa barbaadi",
+    platformHint: "Iddoo iccitii keessatti tarkaanfii itti aanu fudhachuu",
     privacy: "Iccitiin kee barbaachisaa dha",
     privacyText:
-      "Osoo herrega hin banatin odeeffannoo fi filannoowwan deeggarsaa ilaali. Waan qooduuf filattu irratti murtii kan kennitu si'i.",
-    platform: "Iddoo nageenya kee dursa kennu",
-    platformText:
-      "Barachuu, muuxannoo kee gabaasuu ykn nama si dhaggeeffatu barbaaduu yoo barbaadde, ISHEEF bakka itti jalqabdu siif kenna.",
-    reportTitle: "Gabaasa Nageenyaa",
+      "Yoo danda'ame meeshaa ykn biraawzarii dhuunfaa fayyadami. Seenaa biraawzarii qulqulleessuun iccitii kee eeguuf si gargaaruu danda'a.",
+    ussdBannerTitle: "Bilbila ismaartii hin qabduu? USSD yaali",
+    ussdBannerText:
+      "Bilbila salphaa kamiinuu deeggarsi akkamitti akka hojjatu ilaali.",
+    featureLabel: "Akkaataa isin gargaaru",
+    featureHeading: "Deeggarsa hojii qabuu bakka tokkootti",
+    featureDescription:
+      "Qabeenya barbaadi, dhimma nageenyaan himadhu, dhaabbilee deeggersaa naannoo kee jiran waliin wal qunnami.",
+    reportTitle: "Nageenyaan himadhu",
     reportText:
-      "Adeemsa gabaasaa iccitii fi filannoo nama gabaasu kabaju argadhu.",
-    learnTitle: "Hubannoo fi Barnoota",
+      "Filannoo himannaa nageenya qabu filadhu, ragaa qabachuu fi to'annoo kee eegadhu.",
+    learnTitle: "Baradhu fi qophaa'i",
     learnText:
-      "Gosoota miidhaa hubadhu, mallattoolee akeekkachiisaa adda baafadhu, mirga kees baradhu.",
-    supportTitle: "Deeggarsa Argadhu",
+      "Waa'ee mirgoota, karoora nageenyaa fi tajaajiloota jiran odeeffannoo ifaa argadhu.",
+    supportTitle: "Deeggarsa argadhu",
     supportText:
-      "Filannoowwan deeggarsaa fi bakka gargaarsa itti argattu qoradhu.",
-    explore: "Qoradhu",
-    footer: "Kophaa kee miti. Nageenyi kee barbaachisaa dha.",
+      "Dhaabbilee amanamoo fi namoota si dhaggeeffachuu fi gargaaruu danda'an barbaadi.",
+    explore: "Ilaali",
+    getStarted: "Tarkaanfii itti aanu fudhadhu",
+    closingTitle: "Kana kophaa kee keessa darbuu hin qabdu",
+    closingText:
+      "Odeeffannoo barbaadduun jalqabi, deeggarsa immoo saffisa keetiin filadhu.",
+    closingButton: "Qabeenya ilaali",
+    footer: "Deeggarsa egeree nageenya qabuuf",
     footerText:
-      "Hubannoo uumuu, gabaasa nageenya qabu jajjabeessuu fi namoota deeggarsa waliin wal qunnamsiisuu.",
-    getStarted: "ISHEEF Qoradhu",
+      "ISHEEF odeeffannoo waliigalaa kenna; tajaajila hatattamaa ykn ogeessummaa bakka hin bu'u.",
+    copyright: "Mirgi hundi eegame.",
   },
+
   am: {
-    tagline: "ደህንነት • ድጋፍ • ግንዛቤ",
-    home: "መነሻ",
-    learn: "ይማሩ",
-    reportNav: "ሪፖርት",
-    support: "ድጋፍ ያግኙ",
-    about: "ስለ እኛ",
-    heading: "ደህንነት፣ መደመጥ እና ድጋፍ ማግኘት መብትዎ ነው።",
+    quickExit: "ፈጣን መውጫ",
+    heroBadge: "ደህንነት እንዲሰማሽ ይገባል",
+    heading: "ሲፈልጊ ድጋፍ፣ ደህንነት እና ተስፋ",
     description:
-      "አንዳንድ ጊዜ ጎጂ ተግባራትን መለየት አስቸጋሪ ሊሆን ይችላል። ISHEEF መብቶችዎን እንዲረዱ፣ የአደጋ ምልክቶችን እንዲለዩ እና ድጋፍ እንዲያገኙ ይረዳዎታል።",
-    report: "ክስተት ሪፖርት ያድርጉ",
-    help: "እርዳታ እፈልጋለሁ",
-    privacy: "ግላዊነትዎ አስፈላጊ ነው",
+      "ISHEEF መረጃ፣ የሪፖርት መሳሪያዎች እና የታመኑ የድጋፍ አገልግሎቶችን በግላዊነት ያቀርባል።",
+    report: "ክስተት ሪፖርት አድርጊ",
+    help: "ድጋፍ ፈልጊ",
+    platformHint: "የሚቀጥለውን እርምጃ በግላዊነት የምትወስኚበት ቦታ",
+    privacy: "የአንቺ ግላዊነት አስፈላጊ ነው",
     privacyText:
-      "መለያ ሳይከፍቱ መረጃዎችን እና የድጋፍ አማራጮችን ይመልከቱ። ምን ማጋራት እንደሚፈልጉ እርስዎ ይወስናሉ።",
-    platform: "ደህንነትዎን የሚያስቀድም ቦታ",
-    platformText:
-      "መማር፣ የደረሰብዎትን ሪፖርት ማድረግ ወይም የሚያዳምጥዎትን ሰው ማግኘት ቢፈልጉ ISHEEF መጀመሪያ ይሆንዎታል።",
-    reportTitle: "ደህንነቱ የተጠበቀ ሪፖርት",
+      "በተቻለ መጠን የግል መሳሪያ ወይም አሳሽ ተጠቀሚ። የአሳሽ ታሪክን ማጥራት ግላዊነትሽን ሊጠብቅ ይረዳል።",
+    ussdBannerTitle: "ስማርት ስልክ የለሽም? USSD ሞክሪ",
+    ussdBannerText: "በማንኛውም ቀላል ስልክ ድጋፍ እንዴት እንደሚሰራ እዪ።",
+    featureLabel: "እንዴት እንረዳሻለን",
+    featureHeading: "ተግባራዊ ድጋፍ በአንድ ቦታ",
+    featureDescription:
+      "መረጃዎችን ዳስሺ፣ በደህንነት ሪፖርት አድርጊ እና አቅራቢያሽ ያሉ የድጋፍ አገልግሎቶችን አግኚ።",
+    reportTitle: "በደህንነት ሪፖርት አድርጊ",
     reportText:
-      "ግላዊነትን እና የሪፖርት አድራጊውን ምርጫ የሚያከብር የሪፖርት ሂደት ይጠቀሙ።",
-    learnTitle: "ግንዛቤ እና ትምህርት",
+      "ደህንነቱ የተጠበቀ የሪፖርት አማራጭ ምረጪ፣ ማስረጃ አስቀምጪ እና ቁጥጥርሽን ጠብቂ።",
+    learnTitle: "ተማሪ እና ተዘጋጅ",
     learnText:
-      "ስለ ጥቃት አይነቶች፣ የማስጠንቀቂያ ምልክቶች እና መብቶችዎ ይማሩ።",
-    supportTitle: "ድጋፍ ያግኙ",
+      "ስለ መብቶች፣ የደህንነት እቅድ እና አገልግሎቶች ግልጽ መረጃ አግኚ።",
+    supportTitle: "ድጋፍ አግኚ",
     supportText:
-      "የድጋፍ አማራጮችን እና እርዳታ የሚያገኙባቸውን ቦታዎች ይመልከቱ።",
-    explore: "ይመልከቱ",
-    footer: "ብቻዎን አይደሉም። ደህንነትዎ አስፈላጊ ነው።",
+      "ሊሰሙሽ እና ሊረዷሽ የሚችሉ ታማኝ ድርጅቶችን እና ሰዎችን ፈልጊ።",
+    explore: "ዳስሺ",
+    getStarted: "ቀጣዩን እርምጃ ውሰጂ",
+    closingTitle: "ይህን ብቻሽ መሸከም አያስፈልግሽም",
+    closingText:
+      "በምትፈልጊው መረጃ ጀምሪ እና ድጋፍን በራስሽ ፍጥነት ምረጪ።",
+    closingButton: "ሀብቶችን ዳስሺ",
+    footer: "ለበለጠ ደህንነት ድጋፍ",
     footerText:
-      "ግንዛቤን ማሳደግ፣ ደህንነቱ የተጠበቀ ሪፖርትን ማበረታታት እና ሰዎችን ከድጋፍ ጋር ማገናኘት።",
-    getStarted: "ISHEEFን ይመልከቱ",
+      "ISHEEF አጠቃላይ መረጃ ይሰጣል፤ ለአስቸኳይ ወይም ለባለሙያ አገልግሎት ምትክ አይደለም።",
+    copyright: "ሁሉም መብቶች የተጠበቁ ናቸው።",
   },
 };
 
 export default function Home() {
-  const [language, setLanguage] = useState<Language>("en");
-  const [menuOpen, setMenuOpen] = useState(false);
-
+  const { language } = useLanguage();
   const t = translations[language];
-
-  const navigation = [
-    { label: t.home, href: "/" },
-    { label: t.learn, href: "/learn" },
-    { label: t.reportNav, href: "/report" },
-    { label: t.support, href: "/support" },
-    { label: t.about, href: "/#about" },
-  ];
 
   const features = [
     {
@@ -142,356 +149,219 @@ export default function Home() {
       title: t.reportTitle,
       description: t.reportText,
       href: "/report",
-      number: "01",
     },
     {
       icon: BookOpen,
       title: t.learnTitle,
       description: t.learnText,
       href: "/learn",
-      number: "02",
     },
     {
       icon: HeartHandshake,
       title: t.supportTitle,
       description: t.supportText,
       href: "/support",
-      number: "03",
     },
   ];
 
   return (
     <main className="min-h-screen bg-[#fff8fb] text-[#2c1322]">
-      {/* Navigation */}
-      <header className="sticky top-0 z-40 border-b border-[#f5cde0] bg-[#fff8fb]/95 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
-          <Link href="/" className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#9d174d] text-white shadow-lg shadow-[#9d174d]/15">
-              <ShieldCheck size={25} />
-            </div>
-            <div>
-              <h1 className="text-2xl font-extrabold tracking-tight">
-                ISHEEF
+      <QuickExit label={t.quickExit} />
+      <Header />
+
+      {/* HERO — mobile: image banner + overlapping text card. md+: full background */}
+      <section className="relative bg-[#f3dcec] md:overflow-hidden">
+        <div className="relative h-64 min-[390px]:h-72 sm:h-96 md:absolute md:inset-0 md:h-auto">
+          <Image
+            src="/images/isheef-hero.png"
+            alt="ISHEEF support and safety"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[88%_center] md:object-[78%_center]"
+          />
+          <div className="absolute inset-0 hidden bg-gradient-to-r from-[#fff8fb]/85 via-[#fff8fb]/35 to-transparent md:block" />
+        </div>
+
+        <div className="relative -mt-8 rounded-t-[2rem] bg-[#fff8fb] px-5 pb-8 pt-7 md:mt-0 md:flex md:min-h-[640px] md:items-center md:rounded-none md:bg-transparent md:px-8 md:py-24 lg:min-h-[700px]">
+          <div className="mx-auto w-full max-w-7xl">
+            <div className="max-w-xl lg:max-w-2xl">
+              <p className="inline-flex items-center gap-2 rounded-full bg-[#fce7f3] px-3.5 py-1.5 text-xs font-bold text-[#9d174d] sm:text-sm">
+                <HeartHandshake size={15} />
+                {t.heroBadge}
+              </p>
+
+              <h1 className="mt-4 text-[1.75rem] font-extrabold leading-[1.2] tracking-tight min-[390px]:text-[2rem] sm:text-5xl lg:text-6xl">
+                {t.heading}
               </h1>
-              <p className="text-[10px] font-bold tracking-[0.16em] text-[#703255]">
-                {t.tagline}
+
+              <p className="mt-3 text-[0.95rem] leading-7 text-[#573647] sm:mt-4 sm:text-lg sm:leading-8">
+                {t.description}
+              </p>
+
+              <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row">
+                <Link
+                  href="/report"
+                  className="inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#9d174d] px-6 py-4 font-bold text-white shadow-lg shadow-[#9d174d]/25 transition hover:bg-[#703255] active:scale-[0.98] sm:w-auto"
+                >
+                  {t.report}
+                  <ArrowRight size={19} />
+                </Link>
+
+                <Link
+                  href="/support"
+                  className="inline-flex w-full items-center justify-center rounded-xl border border-[#e8b6ce] bg-white px-6 py-4 font-bold text-[#9d174d] transition hover:bg-[#fce7f3] active:scale-[0.98] sm:w-auto"
+                >
+                  {t.help}
+                </Link>
+              </div>
+
+              <div className="mt-6 flex items-start gap-3 rounded-2xl border border-[#f5cde0] bg-white/90 p-4 backdrop-blur">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#fce7f3] text-[#9d174d]">
+                  <LockKeyhole size={19} />
+                </span>
+
+                <div>
+                  <p className="font-bold">{t.privacy}</p>
+                  <p className="mt-1 text-sm leading-6 text-[#6e475b]">
+                    {t.privacyText}
+                  </p>
+                </div>
+              </div>
+
+              <p className="mt-5 flex items-center gap-2 text-sm font-semibold text-[#703255]">
+                <Sparkles size={16} className="shrink-0 text-[#9d174d]" />
+                {t.platformHint}
               </p>
             </div>
-          </Link>
-
-          <nav className="hidden items-center gap-7 text-sm font-semibold text-[#573647] lg:flex">
-            {navigation.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="transition hover:text-[#e11d74]"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-3">
-            <div className="hidden items-center gap-2 sm:flex">
-              <Languages size={18} className="text-[#9d174d]" />
-              <select
-                aria-label="Choose language"
-                value={language}
-                onChange={(e) =>
-                  setLanguage(e.target.value as Language)
-                }
-                className="max-w-[130px] rounded-xl border border-[#f5cde0] bg-white px-3 py-2.5 text-sm font-semibold outline-none focus:ring-2 focus:ring-[#e11d74]"
-              >
-                <option value="en">English</option>
-                <option value="om">Afaan Oromo</option>
-                <option value="am">አማርኛ</option>
-              </select>
-            </div>
-
-            <Link
-              href="/emergency"
-              className="hidden rounded-xl bg-[#be123c] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#9f1239] sm:inline-flex"
-            >
-              SOS / Help
-            </Link>
-
-            <button
-              onClick={() => setMenuOpen(!menuOpen)}
-              className="rounded-xl border border-[#f5cde0] p-2.5 text-[#9d174d] lg:hidden"
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={menuOpen}
-            >
-              {menuOpen ? <X size={22} /> : <Menu size={22} />}
-            </button>
           </div>
         </div>
+      </section>
 
-        {menuOpen && (
-          <div className="border-t border-[#f5cde0] bg-white px-5 py-5 lg:hidden">
-            <nav className="mx-auto flex max-w-7xl flex-col gap-1">
-              {navigation.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="rounded-xl px-4 py-3 text-sm font-semibold text-[#573647] transition hover:bg-[#fce7f3] hover:text-[#9d174d]"
-                >
-                  {item.label}
-                </Link>
-              ))}
+      {/* USSD BANNER — easy to find on mobile */}
+      <section className="bg-[#fff8fb] px-5 pb-2 pt-1 md:px-8 md:pt-6">
+        <Link
+          href="/ussd"
+          className="group mx-auto flex max-w-7xl items-center gap-4 rounded-2xl border border-[#f5cde0] bg-[#fff1f7] p-4 transition hover:border-[#d979a5] active:scale-[0.99] sm:p-5"
+        >
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-[#9d174d] shadow-sm">
+            <Smartphone size={24} />
+          </span>
 
-              <div className="mt-3 border-t border-[#f5cde0] pt-4">
-                <label className="mb-2 block text-xs font-bold text-[#703255]">
-                  LANGUAGE
-                </label>
-                <select
-                  aria-label="Choose language"
-                  value={language}
-                  onChange={(e) =>
-                    setLanguage(e.target.value as Language)
-                  }
-                  className="w-full rounded-xl border border-[#f5cde0] bg-white px-3 py-3 text-sm font-semibold"
-                >
-                  <option value="en">English</option>
-                  <option value="om">Afaan Oromo</option>
-                  <option value="am">አማርኛ</option>
-                </select>
-              </div>
+          <span className="flex-1">
+            <span className="block text-base font-extrabold leading-snug sm:text-lg">
+              {t.ussdBannerTitle}
+            </span>
+            <span className="mt-0.5 block text-sm leading-5 text-[#6e475b]">
+              {t.ussdBannerText}
+            </span>
+          </span>
 
-              <Link
-                href="/emergency"
-                onClick={() => setMenuOpen(false)}
-                className="mt-3 rounded-xl bg-[#be123c] px-4 py-3 text-center text-sm font-bold text-white"
-              >
-                SOS / Get Emergency Help
-              </Link>
-            </nav>
-          </div>
-        )}
-      </header>
+          <ArrowRight
+            size={20}
+            className="shrink-0 text-[#9d174d] transition group-hover:translate-x-1"
+          />
+        </Link>
+      </section>
 
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute -right-32 -top-24 h-96 w-96 rounded-full bg-[#fce7f3] blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-40 -left-32 h-96 w-96 rounded-full bg-[#fce7f3] blur-3xl" />
+      {/* FEATURES */}
+      <section className="bg-white px-5 py-12 sm:py-20 md:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-2xl md:mx-auto md:text-center">
+            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#9d174d] sm:text-sm">
+              {t.featureLabel}
+            </p>
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 py-16 md:grid-cols-2 md:py-24 lg:px-8 lg:py-28">
-          <div>
-            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#f5cde0] bg-white px-4 py-2 text-sm font-semibold text-[#9d174d] shadow-sm">
-              <HeartHandshake size={17} />
-              A safer starting point for everyone
-            </div>
-
-            <h2 className="max-w-2xl text-4xl font-extrabold leading-[1.15] tracking-tight sm:text-5xl lg:text-6xl">
-              {t.heading}
+            <h2 className="mt-2 text-2xl font-extrabold leading-tight sm:text-4xl">
+              {t.featureHeading}
             </h2>
 
-            <p className="mt-7 max-w-xl text-base leading-8 text-[#6e475b] sm:text-lg">
-              {t.description}
-            </p>
-
-            <div className="mt-9 flex flex-wrap gap-4">
-              <Link
-                href="/report"
-                className="inline-flex items-center gap-3 rounded-xl bg-[#9d174d] px-6 py-4 font-bold text-white shadow-lg shadow-[#9d174d]/20 transition hover:-translate-y-0.5 hover:bg-[#703255]"
-              >
-                {t.report}
-                <ArrowRight size={19} />
-              </Link>
-
-              <Link
-                href="/support"
-                className="inline-flex items-center gap-2 rounded-xl border border-[#e8b6ce] bg-white px-6 py-4 font-bold text-[#9d174d] transition hover:bg-[#fce7f3]"
-              >
-                {t.help}
-              </Link>
-            </div>
-
-            <div className="mt-9 flex items-start gap-4 rounded-2xl border border-[#f5cde0] bg-white/90 p-5 shadow-sm">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#fce7f3] text-[#9d174d]">
-                <LockKeyhole size={21} />
-              </div>
-              <div>
-                <p className="font-bold">{t.privacy}</p>
-                <p className="mt-1 text-sm leading-6 text-[#6e475b]">
-                  {t.privacyText}
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Platform overview */}
-          <div className="relative mx-auto w-full max-w-lg">
-            <div className="absolute -inset-5 rounded-[3rem] bg-[#fce7f3] blur-2xl" />
-
-            <div className="relative overflow-hidden rounded-[2rem] border border-[#f5cde0] bg-white p-7 shadow-2xl shadow-[#9d174d]/10 sm:p-9">
-              <div className="flex items-center justify-between">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#fce7f3] text-[#9d174d]">
-                  <ShieldCheck size={30} />
-                </div>
-                <span className="rounded-full bg-[#fce7f3] px-4 py-2 text-xs font-extrabold tracking-wider text-[#9d174d]">
-                  ISHEEF
-                </span>
-              </div>
-
-              <div className="mt-8">
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#9d174d]">
-                  Your safety comes first
-                </p>
-                <h3 className="mt-3 text-2xl font-extrabold leading-snug">
-                  {t.platform}
-                </h3>
-                <p className="mt-3 text-sm leading-7 text-[#6e475b]">
-                  {t.platformText}
-                </p>
-              </div>
-
-              <div className="mt-8 space-y-3">
-                {[
-                  {
-                    icon: FileText,
-                    title: "Report safely",
-                    subtitle: "Share an experience",
-                    href: "/report",
-                  },
-                  {
-                    icon: BookOpen,
-                    title: "Learn and understand",
-                    subtitle: "Build awareness",
-                    href: "/learn",
-                  },
-                  {
-                    icon: Users,
-                    title: "Find support",
-                    subtitle: "Explore help options",
-                    href: "/support",
-                  },
-                ].map((item) => (
-                  <Link
-                    href={item.href}
-                    key={item.href}
-                    className="group flex items-center gap-4 rounded-xl border border-[#f5cde0] p-4 transition hover:border-[#d979a5] hover:bg-[#fff8fb]"
-                  >
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#fce7f3] text-[#9d174d]">
-                      <item.icon size={21} />
-                    </div>
-                    <div className="flex-1">
-                      <p className="font-bold">{item.title}</p>
-                      <p className="mt-1 text-xs text-[#6e475b]">
-                        {item.subtitle}
-                      </p>
-                    </div>
-                    <ArrowRight
-                      size={18}
-                      className="text-[#9d174d] transition group-hover:translate-x-1"
-                    />
-                  </Link>
-                ))}
-              </div>
-
-              <div className="mt-6 flex items-center gap-2 rounded-xl bg-[#fff1f7] p-4 text-sm font-semibold text-[#703255]">
-                <Sparkles size={18} className="shrink-0 text-[#9d174d]" />
-                Learn. Recognize. Choose. Access support.
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Main platform features */}
-      <section className="border-y border-[#f5cde0] bg-white py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#9d174d]">
-              What you can do
-            </p>
-            <h3 className="mt-3 text-3xl font-extrabold sm:text-4xl">
-              One platform. Three important starting points.
-            </h3>
-            <p className="mt-4 leading-7 text-[#6e475b]">
-              Every person has different needs. Choose the path that feels
-              right for you.
+            <p className="mt-3 leading-7 text-[#6e475b]">
+              {t.featureDescription}
             </p>
           </div>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {features.map((feature) => (
-              <article
-                key={feature.number}
-                className="group rounded-2xl border border-[#f5cde0] bg-[#fffafd] p-7 transition hover:-translate-y-1 hover:border-[#d979a5] hover:shadow-xl hover:shadow-[#9d174d]/5"
-              >
-                <div className="flex items-center justify-between">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#fce7f3] text-[#9d174d]">
-                    <feature.icon size={27} />
-                  </div>
-                  <span className="text-sm font-extrabold tracking-widest text-[#d9a3bb]">
-                    {feature.number}
-                  </span>
-                </div>
+          <div className="mt-8 grid gap-3 sm:mt-12 md:grid-cols-3 md:gap-6">
+            {features.map((feature, index) => {
+              const Icon = feature.icon;
 
-                <h4 className="mt-7 text-xl font-extrabold">
-                  {feature.title}
-                </h4>
-                <p className="mt-3 min-h-20 leading-7 text-[#6e475b]">
-                  {feature.description}
-                </p>
-
+              return (
                 <Link
+                  key={feature.href}
                   href={feature.href}
-                  className="mt-6 inline-flex items-center gap-2 font-bold text-[#9d174d] transition group-hover:gap-3"
+                  className="group flex items-start gap-4 rounded-2xl border border-[#f5cde0] bg-[#fffafd] p-5 transition hover:border-[#d979a5] hover:shadow-lg hover:shadow-[#9d174d]/5 active:scale-[0.99] md:flex-col md:p-7"
                 >
-                  {t.explore}
-                  <ArrowRight size={18} />
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#fce7f3] text-[#9d174d] md:h-14 md:w-14">
+                    <Icon size={24} />
+                  </span>
+
+                  <span className="flex-1">
+                    <span className="flex items-center justify-between">
+                      <span className="text-lg font-extrabold md:text-xl">
+                        {feature.title}
+                      </span>
+
+                      <span className="text-xs font-extrabold tracking-widest text-[#d9a3bb] md:hidden">
+                        0{index + 1}
+                      </span>
+                    </span>
+
+                    <span className="mt-2 block text-sm leading-6 text-[#6e475b] md:min-h-20 md:text-base md:leading-7">
+                      {feature.description}
+                    </span>
+
+                    <span className="mt-4 inline-flex items-center gap-2 font-bold text-[#9d174d] transition group-hover:gap-3">
+                      {t.explore}
+                      <ArrowRight size={17} />
+                    </span>
+                  </span>
                 </Link>
-              </article>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Closing CTA */}
-      <section className="bg-[#2c1322] px-5 py-16 text-white sm:py-20">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+      {/* FAQ */}
+      <FAQSection />
+
+      {/* CLOSING CTA */}
+      <section className="bg-[#2c1322] px-5 py-12 text-white sm:py-20 md:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col gap-7 md:flex-row md:items-center md:justify-between">
           <div className="max-w-2xl">
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#f4b6cc]">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#f4b6cc] sm:text-sm">
               {t.getStarted}
             </p>
-            <h3 className="mt-3 text-3xl font-extrabold leading-tight sm:text-4xl">
-              Every step toward understanding matters.
-            </h3>
-            <p className="mt-4 leading-7 text-white/70">
-              Start with learning, explore your options, and choose the
-              support that feels right for you.
-            </p>
+
+            <h2 className="mt-3 text-2xl font-extrabold leading-tight sm:text-4xl">
+              {t.closingTitle}
+            </h2>
+
+            <p className="mt-3 leading-7 text-white/70">{t.closingText}</p>
           </div>
 
           <Link
             href="/learn"
-            className="inline-flex shrink-0 items-center gap-3 rounded-xl bg-white px-6 py-4 font-bold text-[#9d174d] transition hover:bg-[#fce7f3]"
+            className="inline-flex w-full items-center justify-center gap-3 rounded-xl bg-white px-6 py-4 font-bold text-[#9d174d] transition hover:bg-[#fce7f3] active:scale-[0.98] md:w-auto"
           >
-            Explore learning
+            {t.closingButton}
             <ArrowRight size={19} />
           </Link>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer
-        id="about"
-        className="border-t border-white/10 bg-[#2c1322] px-5 pb-8 text-white"
-      >
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 border-t border-white/10 pt-8 text-center sm:flex-row sm:text-left">
+      {/* FOOTER */}
+      <footer className="border-t border-white/10 bg-[#2c1322] px-5 pb-24 pt-8 text-white md:px-8 md:pb-10">
+        <div className="mx-auto flex max-w-7xl flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xl font-extrabold">ISHEEF</p>
-            <p className="mt-2 text-sm text-white/65">{t.footer}</p>
-            <p className="mt-2 max-w-lg text-xs leading-6 text-white/45">
+            <p className="mt-2 text-sm text-white/70">{t.footer}</p>
+            <p className="mt-2 max-w-lg text-xs leading-6 text-white/50">
               {t.footerText}
             </p>
           </div>
 
-          <p className="text-xs text-white/45">
-            © 2026 ISHEEF. Safety • Support • Awareness
-          </p>
+          <p className="text-xs text-white/50">© 2026 ISHEEF. {t.copyright}</p>
         </div>
       </footer>
     </main>
